@@ -4,7 +4,7 @@ import {origin} from "../lib/catalog";
 export const metadata={metadataBase:origin?new URL(origin):undefined,title:{default:"ShaadiMuse Studio",template:"%s | ShaadiMuse Studio"}};
 const groups=[
  ["Explore",[["Invitation collection","/collection"],["Wording guide","/guide"],["Inside the studio","/studio"]]],
- ["Customer care",[["Help & FAQs","/help"],["Contact","/contact"],["Digital delivery","/delivery"]]],
+ ["Customer care",[["My orders","/orders"],["Help & FAQs","/help"],["Contact","/contact"],["Digital delivery","/delivery"]]],
  ["Policies",[["Privacy notice","/privacy"],["Terms of use","/terms"],["Cancellations & refunds","/refunds"]]]
 ];
 function Brand(){return <Link className="brand" href="/">ShaadiMuse <em>Studio</em></Link>}
