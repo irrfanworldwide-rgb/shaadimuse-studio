@@ -1,0 +1,7 @@
+"use client";
+import {useState} from "react";
+import Link from "next/link";
+import Card from "./Card";
+import {sample} from "../lib/catalog";
+const fields=[["first","First name","text"],["second","Second name","text"],["date","Celebration date","date"],["time","Celebration time","time"],["venue","Venue and city","text"]];
+export default function Editor({design}){const [details,setDetails]=useState({...sample});return <main id="main" className="editor"><div className="proof" id="preview" aria-label="Invitation preview"><Card design={design} details={details}/></div><section><Link className="back" href="/#collection">‹ All invitations</Link><p className="eyebrow">{design.occasion} stationery</p><h1>{design.name}</h1><p>{design.description}</p><form onSubmit={e=>e.preventDefault()}><h2>Personalise your preview</h2>{fields.map(([key,label,type])=><label key={key}>{label}<input type={type} maxLength={key==="venue"?65:30} value={details[key]} onChange={e=>setDetails({...details,[key]:e.target.value})}/></label>)}<button type="button" onClick={()=>setDetails({...sample})}>Restore sample wording</button><a className="mobile-preview" href="#preview">View my invitation</a></form></section></main>}
